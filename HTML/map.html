@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CityLens - Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+  <link rel="stylesheet" href="../CSS/map.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- Dhaka Areas Popups -->
+  <div id="mirpur-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Mirpur</h3>
+      <p>High population density, mainly residential.</p>
+      <p style="color:red;"><strong>⚠ Overpopulated Area</strong></p>
+    </div>
+  </div>
+
+  <div id="gulshan-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Gulshan</h3>
+      <p>Business hub with offices and embassies.</p>
+      <p style="color:orange;"><strong>Moderate Density</strong></p>
+    </div>
+  </div>
+
+   <div id="motijheel-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Motijheel</h3>
+      <p>Commercial & financial district, crowded during work hours.</p>
+      <p style="color:red;"><strong>⚠ Overpopulated Area</strong></p>
+    </div>
+  </div>
+
+  <div id="uttara-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Uttara</h3>
+      <p>Growing residential & commercial zone, densely populated.</p>
+      <p style="color:red;"><strong>⚠ Overpopulated Area</strong></p>
+    </div>
+  </div>
+
+  <div id="dhanmondi-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Dhanmondi</h3>
+      <p>High residential density, lots of greenery.</p>
+      <p style="color:green;"><strong>Good Greenery</strong></p>
+    </div>
+  </div>
+
+  <div id="banani-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Banani</h3>
+      <p>Residential and commercial area, moderate greenery.</p>
+      <p style="color:orange;"><strong>Moderate Density</strong></p>
+    </div>
+  </div>
+
+  <div id="mohammadpur-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Mohammadpur</h3>
+      <p>Residential area with medium density.</p>
+      <p style="color:orange;"><strong>Moderate Density</strong></p>
+    </div>
+  </div>
+
+  <div id="kamalapur-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Kamalapur</h3>
+      <p>Central transport hub, high population density.</p>
+      <p style="color:red;"><strong>⚠ Overpopulated Area</strong></p>
+    </div>
+  </div>
+
+  <div id="shantinagar-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Shantinagar</h3>
+      <p>Old commercial area, densely populated.</p>
+      <p style="color:red;"><strong>⚠ Overpopulated Area</strong></p>
+    </div>
+  </div>
+
+  <div id="tejgaon-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Tejgaon</h3>
+      <p>Industrial & commercial zone.</p>
+      <p style="color:orange;"><strong>Moderate Density</strong></p>
+    </div>
+  </div>
+
+  <div id="mohakhali-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Mohakhali</h3>
+      <p>Business & residential area, medium density.</p>
+      <p style="color:orange;"><strong>Moderate Density</strong></p>
+    </div>
+  </div>
+
+  <div id="paltan-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Paltan</h3>
+      <p>Busy transport & commercial area.</p>
+      <p style="color:red;"><strong>⚠ Overpopulated Area</strong></p>
+    </div>
+  </div>
+
+  <div id="sadarghat-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Sadarghat</h3>
+      <p>River port, very crowded.</p>
+      <p style="color:red;"><strong>⚠ Overpopulated Area</strong></p>
+    </div>
+  </div>
+
+  <div id="lalbagh-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Lalbagh</h3>
+      <p>Historical area with moderate residential population.</p>
+      <p style="color:orange;"><strong>Moderate Density</strong></p>
+    </div>
+  </div>
+
+  <div id="kotwali-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Kotwali</h3>
+      <p>Old Dhaka administrative area, densely populated.</p>
+      <p style="color:red;"><strong>⚠ Overpopulated Area</strong></p>
+    </div>
+  </div>
+
+  <div id="shahbagh-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>Shahbagh</h3>
+      <p>Educational & cultural hub, medium density.</p>
+      <p style="color:orange;"><strong>Moderate Density</strong></p>
+    </div>
+  </div>
+
+  <div id="newmarket-popup" style="display:none;">
+    <div class="popup-card">
+      <h3>New Market</h3>
+      <p>Commercial & shopping area, very busy.</p>
+      <p style="color:red;"><strong>⚠ Overpopulated Area</strong></p>
+    </div>
+  </div>
+
+
+  <!-- Rajshahi Districts -->
+
+  <div id="boalia-popup" style="display:none;">
+    <h3>Boalia</h3>
+    <p>Main commercial area of Rajshahi city.</p>
+  </div>
+
+  <div id="motihar-popup" style="display:none;">
+    <h3>Motihar</h3>
+    <p>Known for Rajshahi University campus.</p>
+  </div>
+
+  <div id="rajpara-popup" style="display:none;">
+    <h3>Rajpara</h3>
+    <p>Central residential area of Rajshahi.</p>
+  </div>
+
+  <div id="shahmakhdum-popup" style="display:none;">
+    <h3>Shah Makhdum</h3>
+    <p>Named after the saint Shah Makhdum.</p>
+  </div>
+
+  <div id="paba-popup" style="display:none;">
+    <h3>Paba</h3>
+    <p>Outskirts of Rajshahi with rural areas.</p>
+  </div>
+
+
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+  <script src="../JS/map.js"></script>
+</body>
+</html>
+
